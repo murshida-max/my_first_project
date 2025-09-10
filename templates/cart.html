@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% if not cart_items %}
+<p>your cart is empty</p>
+{% else %}
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">#</th>
+        <th scope="col">bookname</th>
+        <th scope="col">price</th>
+        <th scope="col">action</th>
+
+    </tr>
+
+    </thead>
+    <tbody>
+    {% for item in cart_items %}
+    <tr>
+        <th scope="row"></th>
+        <td>{{ item.book.title }}</td>
+        <td>{{ item.book.price }}</td>
+        <td><a href="{% url 'remove-cart' item.id %}">remove cart</a></td>
+        {% if item.quantity <= item.book.quantity %}
+        <td><a href="{% url 'decrease-cart' %}">-</a></td>
+        <td><label>
+            <input type="number" name="quantity" value="{{item.quantity}}">
+        </label>quantity</td>
+        <td><a href="{% url 'increment_quantity' %}">+</a></td>
+
+
+
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block content %}
+
+
+
+
+<body>
+<h6>list of books</h6>
+<br>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Title</th>
+      <th scope="col">Price</th>
+      <th scope="col">Quantity</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for book in page_obj %}
+<tr>
+  <th scope="row">{{forloop.counter}}</th>
+<td>{{book.title}} </td>
+  <td>{{book.price}}</td>
+  <td>{{book.Quantity}}</td>
+
+<td><a href="{% url 'detail-view' book.pk %}" class="btn btn-primary">Details</a>
+<a href="{% url 'update-view' book.pk %}" class="btn btn-success">updates</a>
+  <a href="{% url 'delete-view' book.pk %}" class="btn btn-danger">delete</a>
+  <a href="{% url 'add-to-cart' book.id %}" class="btn btn-warning">add to cart</a></td>
+</tr>
+
+{% endfor %}
+  </tbody>
+</table>
+<<nav aria-label="Page navigation example">
+  <ul class="pagination">
+
+    <li class="page-item">
+      {% if page_obj.has_previous %}
+      <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+      {% endif %}
+    </li>
+    <li class="page-item"><a class="page-link" href="?Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}">1</a></li>
+
+    <li class="page-item"><a class="page-link" href="#">2</a></li>
+    <li class="page-item"><a class="page-link" href="#">3</a></li>
+     {% if page_obj.has_next %}
+
+
+
+
+
+
+
+
+    <li class="page-item">
+      <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+      {% endif %}
+    </li>
+  </ul>
+</nav>
+<div class="card" style="width:18cm;">
+  <div class="card-body">
+    <h6 class="cart-title">total product:{{ total_item }}</h6>
+    <h6 class="card-subtitle mb-2 text-body-secondary">total price:{{ total_price }}</h6>
+    <a href="#" class="card-link">checkout</a>
+  </div>
+</div>
+
+</body>
+{% endblock %}
